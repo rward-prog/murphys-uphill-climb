@@ -94,7 +94,7 @@ td.x{color:var(--red);font-weight:700}
           <tr><td class="k">Work W = F × d</td><td class="w" id="cW1"></td><td class="w" id="cW2"></td></tr>
         </tbody>
       </table>
-      <div class="note" style="font-size:14px;margin-top:8px">The straight lift could not happen, because 490 N is more than Mr. Ward's 300 N limit. Those numbers are what it <i>would</i> take.</div>
+      <div class="note" style="font-size:14px;margin-top:8px">The straight lift could not happen, because 500 N is more than Mr. Ward's 300 N limit. Those numbers are what it <i>would</i> take.</div>
       <a class="go" href="index.html">Now explore it yourself →</a>
     </div>
   </div>
@@ -126,6 +126,7 @@ td.x{color:var(--red);font-weight:700}
       <h2>The math</h2>
       <div class="eqs" id="eqs"></div>
       <div class="note" id="eqNote">Murphy + cart = 50 kg. A straight lift is just a ramp where d = h.</div>
+      <div class="note" style="margin-top:6px"><b>Note:</b> we round gravity to <b>10 N/kg</b> (the real value is about 9.8) so the math stays clean. The Moving Day game does the same.</div>
     </div>
   </div>
 </div>
@@ -133,7 +134,7 @@ td.x{color:var(--red);font-weight:700}
 <script>
 (function(){
 "use strict";
-var G=9.8,H=2.0,M=50,LIMIT=300,S=58,CW=840,CHT=340,GY=300,XE=650,PT=GY-H*S,CART_H=28;
+var G=10,H=2.0,M=50,LIMIT=300,S=58,CW=840,CHT=340,GY=300,XE=650,PT=GY-H*S,CART_H=28;
 var params=new URLSearchParams(location.search),FAST=params.has('fast');
 var $=function(id){return document.getElementById(id);};
 var cv=$('cv'),ctx=cv.getContext('2d');
@@ -245,9 +246,9 @@ var WL={
     function(){return 'UNNNGH... HEAVY!';},
     function(){return 'GRRRAAAH!!';}],
   fail:[
-    function(){return 'I CAN\'T lift this! Murphy and his cart weigh '+f0(M*G)+' N (50 × 9.8), but I can only pull 300 N.';},
-    function(){return 'Not happening. Lifting him straight up takes '+f0(M*G)+' N (50 × 9.8). My max is 300 N.';},
-    function(){return 'Too heavy! Weight = mg = 50 × 9.8 = '+f0(M*G)+' N. That is way over my 300 N limit.';},
+    function(){return 'I CAN\'T lift this! Murphy and his cart weigh '+f0(M*G)+' N (50 × 10), but I can only pull 300 N.';},
+    function(){return 'Not happening. Lifting him straight up takes '+f0(M*G)+' N (50 × 10). My max is 300 N.';},
+    function(){return 'Too heavy! Weight = mg = 50 × 10 = '+f0(M*G)+' N. That is way over my 300 N limit.';},
     function(){return 'I can\'t do it! A straight lift needs the full '+f0(M*G)+' N, and I only have 300 N.';}],
   over:[
     function(p){return 'Still '+f1(p.F)+' N. That is over my 300 N limit. Make the ramp longer!';},
@@ -382,7 +383,7 @@ function update(){
   $('lenV').textContent=f1(st.len)+' m';
   $('angNote').textContent='Angle: '+f0(Math.asin(H/st.len)*180/Math.PI)+'°. The top of the ramp is always 2.0 m high.';
   var fn=st.stage==='lift'||st.stage==='liftfail';
-  var h='<div class="eq">F = mg × '+frac('h','d')+' = <span class="n">('+M+' × 9.8) × '+frac('2.0',f2(p.d))+'</span> = <b>'+f1(p.F)+' N</b></div>';
+  var h='<div class="eq">F = mg × '+frac('h','d')+' = <span class="n">('+M+' × 10) × '+frac('2.0',f2(p.d))+'</span> = <b>'+f1(p.F)+' N</b></div>';
   h+='<div class="eq">W = F × d = <span class="n">'+f1(p.F)+' N × '+f2(p.d)+' m</span> = <b>'+f0(p.W)+' J</b></div>';
   $('eqs').innerHTML=h;
   $('liftBtn').disabled=(st.stage!=='lift');
@@ -399,7 +400,7 @@ function update(){
 function lift(){
   if(st.stage!=='lift')return;
   st.stage='liftfail';st.t=0;st.liftTried=true;update();
-  st.ward=pickW('strain');say('Here goes... 490 N needed. Mr. Ward can only pull 300 N!');setMood('worried',true);
+  st.ward=pickW('strain');say('Here goes... 500 N needed. Mr. Ward can only pull 300 N!');setMood('worried',true);
 }
 function onSlide(){
   st.len=+$('len').value;
@@ -449,7 +450,7 @@ function frame(ts){
     else if(t<2.2){st.lift=0;st.strain=0;}
     else{
       st.lift=0;st.stage='ramp';st.ward=pickW('fail');
-      say('Too heavy! A straight lift is d = 2.0 m, so F = 490 N. Now build a ramp with the slider.');
+      say('Too heavy! A straight lift is d = 2.0 m, so F = 500 N. Now build a ramp with the slider.');
       setMood('judgy',true);update();
     }
   }else if(st.stage==='pull'){
